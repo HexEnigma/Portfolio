@@ -5,7 +5,6 @@ export const skillCategories = [
     skills: [
       { name: 'Python', level: 'primary' },
       { name: 'JavaScript', level: 'primary' },
-      { name: 'C', level: 'secondary' },
       { name: 'C++', level: 'secondary' },
       { name: 'PHP', level: 'secondary' },
     ],
@@ -18,7 +17,6 @@ export const skillCategories = [
       { name: 'Tailwind CSS', level: 'primary' },
       { name: 'HTML', level: 'primary' },
       { name: 'CSS', level: 'primary' },
-      { name: 'JavaScript', level: 'primary' },
     ],
   },
   {
@@ -28,13 +26,12 @@ export const skillCategories = [
       { name: 'Django', level: 'primary' },
       { name: 'Django REST Framework', level: 'primary' },
       { name: 'REST APIs', level: 'primary' },
-      { name: 'Redis', level: 'secondary' },
-      { name: 'WebSockets', level: 'secondary' },
+      { name: 'Redis', level: 'primary' },
     ],
   },
   {
     id: 'database',
-    label: 'Database',
+    label: 'Databases',
     skills: [
       { name: 'PostgreSQL', level: 'primary' },
       { name: 'MySQL', level: 'primary' },
@@ -45,22 +42,18 @@ export const skillCategories = [
     id: 'tools',
     label: 'Tools & Infrastructure',
     skills: [
-      { name: 'Git', level: 'primary' },
-      { name: 'GitHub', level: 'primary' },
+      { name: 'Git & GitHub', level: 'primary' },
       { name: 'VS Code', level: 'primary' },
-      { name: 'FFmpeg', level: 'secondary' },
-      { name: 'Linux', level: 'secondary' },
+      { name: 'Docker', level: 'secondary' },
     ],
   },
   {
     id: 'interests',
     label: 'Interests & Direction',
     skills: [
-      { name: 'Cybersecurity', level: 'interest' },
-      { name: 'Networking', level: 'interest' },
-      { name: 'Automation', level: 'interest' },
-      { name: 'System Design', level: 'interest' },
+      { name: 'Software Architecture', level: 'interest' },
       { name: 'Real-Time Systems', level: 'interest' },
+      { name: 'Automation', level: 'interest' },
     ],
   },
 ];

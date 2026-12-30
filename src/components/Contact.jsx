@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { GitFork, ExternalLink, Mail, ArrowUpRight } from 'lucide-react';
-import { FaFacebookF, FaLinkedinIn } from 'react-icons/fa';
+import { ExternalLink, Mail, ArrowUpRight } from 'lucide-react';
+import { FaFacebookF, FaGithub, FaLinkedinIn } from 'react-icons/fa';
 
 const links = [
   {
     label: 'GitHub',
     sub: 'HexEnigma',
     href: 'https://github.com/HexEnigma',
-    icon: GitFork,
+    icon: FaGithub,
     color: '#e2e8f0',
   },
   {
@@ -21,14 +21,14 @@ const links = [
   {
     label: 'Email',
     sub: 'hamimshahriar17@gmail.com',
-    href: 'mailto:hamimshahriar17@gmail.com',
+    href: 'https://mail.google.com/mail/u/0/?fs=1&to=hamimshahriar17@gmail.com&tf=cm',
     icon: Mail,
     color: '#2dd4bf',
   },
   {
     label: 'Facebook',
     sub: 'Hamim Shahriar',
-    href: 'https://www.facebook.com/share/1DeMb18Pda/',
+    href: 'https://m.facebook.com/HamimShahriar4/',
     icon: FaFacebookF,
     color: '#818cf8',
   },

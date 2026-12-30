@@ -1,4 +1,5 @@
-import { GitFork, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import { useRef } from 'react';
 
 export default function ProjectCard({ project, index }) {
@@ -94,7 +95,7 @@ export default function ProjectCard({ project, index }) {
             className="btn-outline py-1.5 px-3 text-xs group"
             aria-label={`View ${project.title} on GitHub`}
           >
-            <GitFork size={13} />
+            <FaGithub size={13} />
             GitHub
             <ArrowUpRight
               size={11}

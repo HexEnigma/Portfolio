@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { GitFork, Mail, Menu, X } from 'lucide-react';
+import { Mail, Menu, X } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -64,18 +65,12 @@ export default function Navbar() {
           className="flex items-center gap-2 group"
           aria-label="Home"
         >
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-all duration-200 group-hover:shadow-[0_0_15px_rgba(45,212,191,0.4)]"
-            style={{
-              background: 'rgba(45,212,191,0.1)',
-              border: '1px solid rgba(45,212,191,0.3)',
-              color: '#2dd4bf',
-              fontFamily: 'JetBrains Mono, monospace',
-            }}
-          >
-            HS
-          </div>
-          <span className="text-sm font-semibold text-slate-300 hidden sm:block">
+          <img
+            src="/HS_Logo.svg"
+            alt="Hamim Shahriar"
+            className="w-8 h-8 rounded-lg transition-all duration-200 group-hover:shadow-[0_0_15px_rgba(45,212,191,0.4)]"
+          />
+          <span className="text-lg font-semibold text-slate-300 hidden sm:block">
             Hamim<span className="text-teal-400"> Shahriar</span>
           </span>
         </a>
@@ -102,11 +97,11 @@ export default function Navbar() {
             className="btn-outline py-1.5 px-3 text-xs"
             aria-label="GitHub profile"
           >
-            <GitFork size={14} />
+            <FaGithub size={14} />
             GitHub
           </a>
           <a
-            href="mailto:hamimshahriar17@gmail.com"
+            href="https://mail.google.com/mail/u/0/?fs=1&to=hamimshahriar17@gmail.com&tf=cm" target="_blank" rel="noopener noreferrer"
             className="btn-primary py-1.5 px-3 text-xs"
             aria-label="Send email"
           >
@@ -151,11 +146,11 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="btn-outline py-2 px-4 text-xs flex-1 justify-center"
             >
-              <GitFork size={14} />
+              <FaGithub size={14} />
               GitHub
             </a>
             <a
-              href="mailto:hamimshahriar17@gmail.com"
+              href="https://mail.google.com/mail/u/0/?fs=1&to=hamimshahriar17@gmail.com&tf=cm" target="_blank" rel="noopener noreferrer"
               className="btn-primary py-2 px-4 text-xs flex-1 justify-center"
             >
               <Mail size={14} />

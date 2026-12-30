@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { GitFork, ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import profilePic from '../assets/profile.png'; // your image – adjust path if needed
 
 // --- The original SystemViz is removed because we no longer need it.
@@ -20,7 +21,7 @@ export default function Hero() {
       aria-label="Introduction"
     >
       <div className="max-w-6xl mx-auto w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-10 items-center">
           {/* Left: Text – unchanged */}
           <div
             style={{
@@ -33,21 +34,19 @@ export default function Hero() {
               Computer Science Student · Full-Stack Developer
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight mb-5">
-              <span className="text-white">Building software.</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold leading-[1.4] tracking-tight mb-5" style={{ lineHeight: 1.4 }}>
+              <span className="text-white sm:whitespace-nowrap">Building systems.</span>
               <br />
-              <span className="gradient-text">Learning security.</span>
+              <span className="gradient-text sm:whitespace-nowrap">Engineering solutions.</span>
               <br />
-              <span style={{ color: '#475569' }}>Exploring what's next.</span>
+              <span className="sm:whitespace-nowrap" style={{ color: '#475569' }}>Fail. Learn. Build better.</span>
             </h1>
 
             <p
-              className="text-base sm:text-lg leading-relaxed mb-8 max-w-xl"
+              className="text-base sm:text-lg leading-[1.4] mb-8 max-w-xl"
               style={{ color: '#94a3b8' }}
             >
-              I'm <span className="text-slate-200 font-medium">Hamim Shahriar</span>, a Computer Science
-              student focused on Python, Django, React, and backend engineering —
-              with a growing interest in cybersecurity and how systems actually work.
+              This is <span className="text-slate-200 font-medium">Hamim Shahriar</span>, a Computer Science student focused on Python, Django, Django REST Framework, React, and backend development. I enjoy building web applications, designing APIs, automating repetitive tasks, and solving real-world problems through code.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-10">
@@ -64,7 +63,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="btn-outline"
               >
-                <GitFork size={15} />
+                <FaGithub size={15} />
                 GitHub
               </a>
             </div>

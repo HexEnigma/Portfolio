@@ -1,4 +1,5 @@
-import { GitFork, ExternalLink, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 
 export default function Footer() {
   return (
@@ -39,7 +40,7 @@ export default function Footer() {
             onMouseEnter={(e) => (e.currentTarget.style.color = '#2dd4bf')}
             onMouseLeave={(e) => (e.currentTarget.style.color = '#475569')}
           >
-            <GitFork size={15} />
+            <FaGithub size={15} />
           </a>
           <a
             href="https://www.linkedin.com/in/hamim-shahriar"
@@ -51,10 +52,10 @@ export default function Footer() {
             onMouseEnter={(e) => (e.currentTarget.style.color = '#60a5fa')}
             onMouseLeave={(e) => (e.currentTarget.style.color = '#475569')}
           >
-            <ExternalLink size={15} />
+            <FaLinkedinIn size={15} />
           </a>
           <a
-            href="mailto:hamimshahriar17@gmail.com"
+            href="https://mail.google.com/mail/u/0/?fs=1&to=hamimshahriar17@gmail.com&tf=cm" target="_blank" rel="noopener noreferrer"
             className="transition-colors"
             style={{ color: '#475569' }}
             aria-label="Email"

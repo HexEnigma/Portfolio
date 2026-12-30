@@ -5,7 +5,7 @@ const timelineItems = [
     phase: 'Foundation',
     title: 'Computer Science & Engineering',
     description:
-      'Enrolled in a CS&E program to build a rigorous foundation in computing, algorithms, and software systems.',
+      'Started my BSc in Computer Science & Engineering to develop a strong foundation in computing, programming, algorithms, and software systems.',
     current: false,
     done: true,
   },
@@ -13,7 +13,7 @@ const timelineItems = [
     phase: 'Building Blocks',
     title: 'Programming Fundamentals',
     description:
-      'Worked through C, C++, and Python — data structures, algorithms, problem-solving, and how computers actually run code.',
+      'Worked with C, C++, and Python, developing problem-solving skills and understanding programming concepts, data structures, and algorithms.',
     current: false,
     done: true,
   },
@@ -21,7 +21,7 @@ const timelineItems = [
     phase: 'First Projects',
     title: 'Web Development',
     description:
-      'Started building real applications. HTML, CSS, JavaScript, PHP — understanding the browser, forms, sessions, and databases.',
+      'Started building web applications using HTML, CSS, JavaScript, and PHP. Learned how frontend interfaces interact with backend logic, forms, sessions, and databases.',
     current: false,
     done: true,
   },
@@ -29,34 +29,25 @@ const timelineItems = [
     phase: 'Going Deeper',
     title: 'Full-Stack Development',
     description:
-      'Django, Django REST Framework, React, Tailwind CSS. Built CoLab Studio — a collaborative workspace with real-time communication.',
+      'Moved into Python, Django, Django REST Framework, React, and Tailwind CSS. Started building more complex applications involving authentication, APIs, database management, and real-time communication.',
+    current: false,
+    done: true,
+  },
+  {
+    phase: 'Currently Here',
+    title: 'Backend Engineering & System Design',
+    description:
+      'Exploring backend architecture, REST API design, asynchronous processing, database optimization, Redis, WebSockets, and the engineering principles behind reliable and scalable applications.',
     current: true,
     done: false,
   },
   {
     phase: 'Next Chapter',
-    title: 'Backend & System Design',
+    title: 'Advanced Backend & Distributed Systems',
     description:
-      'Expanding into distributed systems thinking, API design patterns, Redis, WebSockets, and understanding how software scales.',
+      'Deepening my understanding of system architecture, event-driven systems, background task processing, deployment, performance, and distributed application design.',
     current: false,
     done: false,
-  },
-  {
-    phase: 'Broadening Perspective',
-    title: 'Networking & Protocols',
-    description:
-      'Learning how networks actually work: TCP/IP, DNS, HTTP internals, OSI model — the infrastructure beneath the web.',
-    current: false,
-    done: false,
-  },
-  {
-    phase: 'Long-Term Direction',
-    title: 'Cybersecurity',
-    description:
-      'The long-term goal. Understanding systems well enough to analyze, protect, and test them. Building toward a career in security.',
-    current: false,
-    done: false,
-    final: true,
   },
 ];
 
@@ -81,9 +72,7 @@ function TimelineItem({ item, index, total }) {
       className={`flex gap-0 items-start ${isLeft ? 'flex-row' : 'flex-row-reverse'} relative`}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible
-          ? 'translateX(0)'
-          : `translateX(${isLeft ? '-20px' : '20px'})`,
+        transform: visible ? 'translateX(0)' : `translateX(${isLeft ? '-20px' : '20px'})`,
         transition: `opacity 0.5s ${index * 80}ms ease, transform 0.5s ${index * 80}ms ease`,
       }}
     >
@@ -93,7 +82,7 @@ function TimelineItem({ item, index, total }) {
           style={{
             fontFamily: 'JetBrains Mono, monospace',
             fontSize: '0.6rem',
-            color: item.current ? '#2dd4bf' : item.final ? '#6366f1' : '#475569',
+            color: item.current ? '#2dd4bf' : '#475569',
             letterSpacing: '0.15em',
             marginBottom: '0.25rem',
           }}
@@ -113,34 +102,10 @@ function TimelineItem({ item, index, total }) {
         <p style={{ fontSize: '0.78rem', color: '#475569', lineHeight: 1.6 }}>
           {item.description}
         </p>
-        {item.current && (
-          <span
-            className="inline-flex items-center gap-1.5 mt-2"
-            style={{
-              fontFamily: 'JetBrains Mono, monospace',
-              fontSize: '0.6rem',
-              color: '#2dd4bf',
-            }}
-          >
-            <span
-              style={{
-                width: 5,
-                height: 5,
-                borderRadius: '50%',
-                background: '#2dd4bf',
-                boxShadow: '0 0 6px rgba(45,212,191,0.8)',
-                display: 'inline-block',
-              }}
-              className="animate-pulse-dot"
-            />
-            CURRENTLY HERE
-          </span>
-        )}
       </div>
 
       {/* Center spine + node */}
       <div className="flex flex-col items-center" style={{ width: 40, flexShrink: 0 }}>
-        {/* Node */}
         <div
           style={{
             width: item.current ? 16 : 11,
@@ -150,28 +115,21 @@ function TimelineItem({ item, index, total }) {
               ? '#2dd4bf'
               : item.done
               ? 'rgba(45,212,191,0.4)'
-              : item.final
-              ? 'rgba(99,102,241,0.4)'
               : 'rgba(45,212,191,0.15)',
             border: `2px solid ${
               item.current
                 ? '#2dd4bf'
                 : item.done
                 ? 'rgba(45,212,191,0.6)'
-                : item.final
-                ? 'rgba(99,102,241,0.5)'
                 : 'rgba(45,212,191,0.2)'
             }`,
-            boxShadow: item.current
-              ? '0 0 16px rgba(45,212,191,0.6)'
-              : 'none',
+            boxShadow: item.current ? '0 0 16px rgba(45,212,191,0.6)' : 'none',
             transition: 'all 0.3s ease',
             marginTop: 6,
             flexShrink: 0,
             zIndex: 2,
           }}
         />
-        {/* Connector line */}
         {index < total - 1 && (
           <div
             style={{
@@ -202,7 +160,7 @@ export default function Journey() {
           How I got here.
         </h2>
         <p className="text-sm mb-14" style={{ color: '#64748b' }}>
-          Not a career timeline — a learning progression.
+          Not a career timeline, but a progression of learning, building, and exploring.
         </p>
 
         {/* Timeline: hidden on mobile, shown on sm+ */}
@@ -214,15 +172,13 @@ export default function Journey() {
 
         {/* Mobile: simple vertical list */}
         <div className="sm:hidden flex flex-col gap-6">
-          {timelineItems.map((item, i) => (
+          {timelineItems.map((item) => (
             <div
               key={item.title}
               className="glass-card rounded-xl p-4 flex gap-3"
               style={{
                 borderColor: item.current
                   ? 'rgba(45,212,191,0.25)'
-                  : item.final
-                  ? 'rgba(99,102,241,0.2)'
                   : 'rgba(255,255,255,0.07)',
               }}
             >

@@ -1,30 +1,39 @@
 import { useEffect, useRef, useState } from 'react';
-import { Shield, ArrowRight } from 'lucide-react';
+import { Compass } from 'lucide-react';
 
-const path = [
-  { label: 'Software Engineering', desc: 'Build real systems. Understand the stack.', done: true },
-  { label: 'Networking & Protocols', desc: 'TCP/IP, DNS, HTTP internals, packet analysis.', done: false },
-  { label: 'Operating Systems', desc: 'How processes, memory, and permissions work.', done: false },
-  { label: 'Security Fundamentals', desc: 'Cryptography, threat models, attack surfaces.', done: false },
-  { label: 'Cybersecurity', desc: 'The long-term destination.', done: false, final: true },
+const focusAreas = [
+  {
+    title: 'Backend Engineering',
+    desc: 'Designing APIs, building application logic, and developing reliable backend systems.',
+    current: true,
+  },
+  {
+    title: 'Full-Stack Development',
+    desc: 'Building complete applications, connecting frontend experiences with backend services and databases.',
+  },
+  {
+    title: 'System Design',
+    desc: 'Understanding architecture, scalability, asynchronous processing, and communication between distributed components.',
+  },
+  {
+    title: 'Software Infrastructure',
+    desc: 'Exploring deployment, containerization, networking fundamentals, and the infrastructure that keeps applications running.',
+  },
+];
+
+const longGameParas = [
+  "I don't want to limit myself to knowing how to use a framework or write code that simply works.",
+  'I want to understand the engineering behind the software: why systems are designed a certain way, how they behave under pressure, where bottlenecks emerge, and how they can be made more reliable and efficient.',
+  'My approach is simple: build things, understand how they work, learn from what breaks, and make the next iteration better.',
 ];
 
 export default function Cybersecurity() {
   const [visible, setVisible] = useState(false);
-  const [animatedIndex, setAnimatedIndex] = useState(-1);
   const ref = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          // Animate path nodes in sequence
-          path.forEach((_, i) => {
-            setTimeout(() => setAnimatedIndex(i), i * 300 + 400);
-          });
-        }
-      },
+      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
       { threshold: 0.2 }
     );
     if (ref.current) observer.observe(ref.current);
@@ -65,127 +74,68 @@ export default function Cybersecurity() {
         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
           Where I'm heading.
         </h2>
-        <p className="text-sm mb-14 max-w-xl" style={{ color: '#64748b', lineHeight: 1.7 }}>
-          Software engineering is where I'm building competency now. Cybersecurity is
-          where I want to apply it — understanding systems well enough to think like
-          someone trying to break them.
+        <p className="text-sm mb-5 max-w-2xl" style={{ color: '#64748b', lineHeight: 1.7 }}>
+          I'm working toward becoming a well-rounded software engineer, with a particular focus on backend and full-stack development.
+        </p>
+        <p className="text-sm mb-14 max-w-2xl" style={{ color: '#64748b', lineHeight: 1.7 }}>
+          My interest lies in understanding how applications work beyond the interface: how data moves, how services communicate, how systems handle complexity, and how individual components come together to form reliable software.
         </p>
 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          {/* Left: path diagram */}
-          <div>
-            {path.map((step, i) => (
-              <div key={step.label} className="flex items-start gap-4">
-                {/* Node + line */}
-                <div className="flex flex-col items-center" style={{ width: 24, flexShrink: 0 }}>
-                  <div
-                    style={{
-                      width: step.final ? 16 : 10,
-                      height: step.final ? 16 : 10,
-                      borderRadius: '50%',
-                      background: step.final
-                        ? animatedIndex >= i
-                          ? '#6366f1'
-                          : 'rgba(99,102,241,0.15)'
-                        : step.done
-                        ? animatedIndex >= i
-                          ? '#2dd4bf'
-                          : 'rgba(45,212,191,0.15)'
-                        : animatedIndex >= i
-                        ? 'rgba(45,212,191,0.3)'
-                        : 'rgba(45,212,191,0.08)',
-                      border: `2px solid ${
-                        step.final
-                          ? animatedIndex >= i
-                            ? '#6366f1'
-                            : 'rgba(99,102,241,0.2)'
-                          : animatedIndex >= i
-                          ? 'rgba(45,212,191,0.5)'
-                          : 'rgba(45,212,191,0.1)'
-                      }`,
-                      boxShadow: step.final && animatedIndex >= i
-                        ? '0 0 20px rgba(99,102,241,0.4)'
-                        : step.done && animatedIndex >= i
-                        ? '0 0 10px rgba(45,212,191,0.3)'
-                        : 'none',
-                      transition: 'all 0.4s ease',
-                      marginTop: 2,
-                    }}
-                  />
-                  {i < path.length - 1 && (
-                    <div
-                      style={{
-                        width: 1,
-                        height: 48,
-                        background: animatedIndex > i
-                          ? 'rgba(45,212,191,0.3)'
-                          : 'rgba(255,255,255,0.06)',
-                        transition: 'background 0.4s ease',
-                      }}
-                    />
-                  )}
-                </div>
-
-                {/* Text */}
-                <div style={{ paddingBottom: i < path.length - 1 ? '1.5rem' : 0 }}>
-                  <p
-                    style={{
-                      fontSize: '0.9rem',
-                      fontWeight: 600,
-                      color: step.final
-                        ? animatedIndex >= i
-                          ? '#a5b4fc'
-                          : '#64748b'
-                        : step.done
-                        ? '#e2e8f0'
-                        : animatedIndex >= i
-                        ? '#94a3b8'
-                        : '#475569',
-                      transition: 'color 0.4s ease',
-                      marginBottom: '0.2rem',
-                    }}
-                  >
-                    {step.label}
-                  </p>
-                  <p style={{ fontSize: '0.75rem', color: '#475569', lineHeight: 1.5 }}>
-                    {step.desc}
-                  </p>
-                  {step.done && (
+          {/* Left: focus areas */}
+          <div
+            className="flex flex-col gap-3"
+            style={{
+              opacity: visible ? 1 : 0,
+              transform: visible ? 'translateY(0)' : 'translateY(20px)',
+              transition: 'opacity 0.6s ease, transform 0.6s ease',
+            }}
+          >
+            {focusAreas.map((area) => (
+              <div
+                key={area.title}
+                className="glass-card rounded-xl p-5"
+                style={{
+                  borderColor: area.current ? 'rgba(99,102,241,0.35)' : 'rgba(255,255,255,0.07)',
+                  boxShadow: area.current ? '0 0 30px rgba(99,102,241,0.06)' : 'none',
+                }}
+              >
+                <div className="flex items-center justify-between gap-3 mb-1.5">
+                  <h3 className="text-base font-semibold text-white tracking-tight">
+                    {area.title}
+                  </h3>
+                  {area.current && (
                     <span
                       style={{
                         fontFamily: 'JetBrains Mono, monospace',
-                        fontSize: '0.58rem',
-                        color: '#2dd4bf',
+                        fontSize: '0.55rem',
                         letterSpacing: '0.1em',
+                        color: '#818cf8',
+                        background: 'rgba(99,102,241,0.1)',
+                        border: '1px solid rgba(99,102,241,0.3)',
+                        borderRadius: '4px',
+                        padding: '0.18rem 0.45rem',
+                        whiteSpace: 'nowrap',
                       }}
                     >
-                      IN PROGRESS
-                    </span>
-                  )}
-                  {step.final && animatedIndex >= i && (
-                    <span
-                      style={{
-                        fontFamily: 'JetBrains Mono, monospace',
-                        fontSize: '0.58rem',
-                        color: '#6366f1',
-                        letterSpacing: '0.1em',
-                      }}
-                    >
-                      LONG-TERM GOAL
+                      CURRENT FOCUS
                     </span>
                   )}
                 </div>
+                <p style={{ fontSize: '0.8rem', color: '#64748b', lineHeight: 1.6 }}>
+                  {area.desc}
+                </p>
               </div>
             ))}
           </div>
 
-          {/* Right: card */}
+          {/* Right: The Long Game */}
           <div
             className="glass-card rounded-2xl p-7"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'opacity 0.6s 0.3s ease, transform 0.6s 0.3s ease',
+              transition: 'opacity 0.6s 0.2s ease, transform 0.6s 0.2s ease',
               borderColor: 'rgba(99,102,241,0.15)',
               boxShadow: '0 0 40px rgba(99,102,241,0.05)',
             }}
@@ -204,36 +154,21 @@ export default function Cybersecurity() {
                 color: '#818cf8',
               }}
             >
-              <Shield size={20} />
+              <Compass size={20} />
             </div>
 
-            <h3 className="text-lg font-bold text-white mb-3 tracking-tight">
-              The long game
+            <h3 className="text-lg font-bold text-white mb-4 tracking-tight">
+              The Long Game
             </h3>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: '#94a3b8' }}>
-              My interest in cybersecurity isn't separate from software engineering —
-              it grows from it. Understanding how web applications are built is how
-              you understand how they can be attacked.
-            </p>
-            <p className="text-sm leading-relaxed mb-6" style={{ color: '#94a3b8' }}>
-              I'm working toward that through real projects, networking fundamentals,
-              and a structured plan to eventually specialize in security — not as a
-              shortcut, but as a natural progression from what I'm building now.
-            </p>
-
-            <div className="flex flex-col gap-2">
-              {[
-                'Web application security fundamentals',
-                'Network protocols and packet analysis',
-                'Penetration testing concepts',
-                'Cryptography basics',
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <ArrowRight size={12} color="#6366f1" style={{ flexShrink: 0 }} />
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{item}</span>
-                </div>
-              ))}
-            </div>
+            {longGameParas.map((para) => (
+              <p
+                key={para}
+                className="text-sm leading-relaxed mb-4 last:mb-0"
+                style={{ color: '#94a3b8' }}
+              >
+                {para}
+              </p>
+            ))}
           </div>
         </div>
       </div>
